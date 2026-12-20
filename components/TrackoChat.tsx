@@ -1,22 +1,22 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  X, 
-  Send, 
-  Sparkles, 
-  RotateCcw, 
-  Copy, 
-  Check, 
-  Download, 
-  FileSpreadsheet, 
-  TrendingUp, 
-  TrendingDown, 
-  AlertTriangle, 
-  ChevronRight, 
-  ShieldCheck, 
-  Wifi, 
-  WifiOff, 
+import {
+  X,
+  Send,
+  Sparkles,
+  RotateCcw,
+  Copy,
+  Check,
+  Download,
+  FileSpreadsheet,
+  TrendingUp,
+  TrendingDown,
+  AlertTriangle,
+  ChevronRight,
+  ShieldCheck,
+  Wifi,
+  WifiOff,
   ArrowRight,
   Maximize2,
   Minimize2,
@@ -25,12 +25,12 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import { useApp, formatCurrency, getCurrencySymbol } from '@/lib/AppContext';
 import TrackoMascot, { MascotState } from './TrackoMascot';
-import { 
-  calculateCashflow, 
-  getCategoryBreakdown, 
-  comparePeriods, 
-  getCurrentMonthRange, 
-  getPreviousMonthRange, 
+import {
+  calculateCashflow,
+  getCategoryBreakdown,
+  comparePeriods,
+  getCurrentMonthRange,
+  getPreviousMonthRange,
   filterTransactionsByWorkspace,
   filterTransactionsByDate,
   generateReportData,
@@ -320,11 +320,10 @@ export const TrackoChat: React.FC<TrackoChatProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
           transition={{ type: 'spring', damping: 26, stiffness: 280 }}
-          className={`w-full bg-[#96DFCE] border border-black/15 rounded-3xl shadow-2xl flex flex-col overflow-hidden transition-all ${
-            isFullscreen 
-              ? 'fixed inset-2 sm:inset-4 w-auto h-auto max-w-none' 
+          className={`w-full bg-[#96DFCE] border border-black/15 rounded-3xl shadow-2xl flex flex-col overflow-hidden transition-all ${isFullscreen
+              ? 'fixed inset-2 sm:inset-4 w-auto h-auto max-w-none'
               : 'max-w-2xl h-[88vh] max-h-[760px]'
-          }`}
+            }`}
           style={{
             backgroundImage: 'linear-gradient(135deg, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0.55) 100%)',
             boxShadow: '0 16px 48px -8px rgba(7, 38, 32, 0.2), inset 0 1px 1px 0 rgba(255, 255, 255, 0.8)'
@@ -335,9 +334,9 @@ export const TrackoChat: React.FC<TrackoChatProps> = ({
           {/* ================================================================= */}
           <div className="px-4 sm:px-6 py-3.5 border-b border-black/10 flex items-center justify-between bg-white/40 backdrop-blur-md shrink-0">
             <div className="flex items-center gap-3">
-              <TrackoMascot 
-                state={mascotState} 
-                size={44} 
+              <TrackoMascot
+                state={mascotState}
+                size={44}
                 interactive={false}
               />
               <div>
@@ -387,9 +386,9 @@ export const TrackoChat: React.FC<TrackoChatProps> = ({
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
             {messages.length === 0 ? (
               <div className="h-full flex flex-col justify-center items-center text-center max-w-md mx-auto py-6">
-                <TrackoMascot 
-                  state={mascotState === 'idle' ? 'listening' : mascotState} 
-                  size={76} 
+                <TrackoMascot
+                  state={mascotState === 'idle' ? 'listening' : mascotState}
+                  size={76}
                   className="mb-3"
                 />
 
@@ -451,20 +450,19 @@ export const TrackoChat: React.FC<TrackoChatProps> = ({
                 >
                   <div className="flex items-end gap-2 max-w-[92%] sm:max-w-[85%]">
                     {msg.role === 'assistant' && (
-                      <TrackoMascot 
-                        state="idle" 
-                        size={32} 
+                      <TrackoMascot
+                        state="idle"
+                        size={32}
                         interactive={false}
                         className="shrink-0 mb-1"
                       />
                     )}
 
                     <div
-                      className={`p-3.5 sm:p-4 rounded-2xl text-xs leading-relaxed text-black shadow-sm ${
-                        msg.role === 'user'
+                      className={`p-3.5 sm:p-4 rounded-2xl text-xs leading-relaxed text-black shadow-sm ${msg.role === 'user'
                           ? 'bg-white/90 border border-black/10 rounded-br-none'
                           : 'bg-white/70 border border-black/15 rounded-bl-none backdrop-blur-md'
-                      }`}
+                        }`}
                     >
                       {/* Message Content */}
                       <div className="whitespace-pre-wrap font-medium">
@@ -513,9 +511,9 @@ export const TrackoChat: React.FC<TrackoChatProps> = ({
                                     <span>{formatCurrency(cat.amountCents, currency)} ({cat.percentage}%)</span>
                                   </div>
                                   <div className="h-1.5 bg-black/10 rounded-full overflow-hidden">
-                                    <div 
-                                      className="h-full bg-sunshine rounded-full" 
-                                      style={{ width: `${Math.min(100, Math.max(5, cat.percentage))}%` }} 
+                                    <div
+                                      className="h-full bg-sunshine rounded-full"
+                                      style={{ width: `${Math.min(100, Math.max(5, cat.percentage))}%` }}
                                     />
                                   </div>
                                 </div>
@@ -525,11 +523,10 @@ export const TrackoChat: React.FC<TrackoChatProps> = ({
 
                           {/* Affordability Widget */}
                           {msg.widget.type === 'affordability' && (
-                            <div className={`p-3 rounded-xl border ${
-                              msg.widget.data.canAfford 
-                                ? 'bg-emerald-500/10 border-emerald-500/20' 
+                            <div className={`p-3 rounded-xl border ${msg.widget.data.canAfford
+                                ? 'bg-emerald-500/10 border-emerald-500/20'
                                 : 'bg-rose-500/10 border-rose-500/20'
-                            }`}>
+                              }`}>
                               <div className="flex items-center gap-1.5 text-xs font-black text-black mb-1">
                                 <span>{msg.widget.data.canAfford ? '✅ Feasible Purchase' : '⚠️ High Cash Pressure'}</span>
                               </div>
