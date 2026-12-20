@@ -346,29 +346,6 @@ export const TrackoChat: React.FC<TrackoChatProps> = ({
                     <span>TRACKO</span>
                     <span className="text-[10px] uppercase font-black px-1.5 py-0.5 bg-sunshine rounded-md border border-black/15 text-black">AI</span>
                   </h2>
-
-                  {/* Status Indicator Pill */}
-                  <div className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/70 border border-black/10 text-black">
-                    {serviceStatus === 'online' ? (
-                      <>
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                        <span>Online AI</span>
-                      </>
-                    ) : (
-                      <>
-                        <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-                        <span>Local Engine</span>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                {/* Active Workspace Pill */}
-                <div className="text-[11px] text-black/70 flex items-center gap-1.5 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-black/40" />
-                  <span className="truncate max-w-[180px] sm:max-w-[260px]">{activeWorkspaceName}</span>
-                  <span className="text-black/40">•</span>
-                  <span>{currency}</span>
                 </div>
               </div>
             </div>
